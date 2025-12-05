@@ -1,0 +1,34 @@
+WhatsApp Measurement Flow
+
+#me
+Hi
+
+#bot
+Welcome to our glass measurement service! What's your name?
+
+#me
+John Doe
+
+#bot
+Thanks John! What's your email address?
+
+#me
+john.doe@example.com
+
+#bot
+Great! Do you know your glass measurements?
+
+#me
+Yes
+
+#bot
+Please provide the width and height in centimeters.
+
+#me
+120 80
+
+#bot
+Thanks! Validating your measurements...
+Your glass size (120cm x 80cm) is within our acceptable range. Proceeding to technical validation...
+
+#end

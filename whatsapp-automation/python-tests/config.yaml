@@ -1,0 +1,15 @@
+api:
+  base_url: "http://localhost:8502"
+  api_key: "your-api-key-here"
+
+test_data:
+  measurements_csv: "data/measurements.csv"
+  conversation_cases_csv: "data/conversation_cases.csv"
+
+ocr:
+  confidence_threshold: 0.65
+
+paths:
+  data_dir: "data/"
+  src_dir: "src/"
+  tests_dir: "tests/"

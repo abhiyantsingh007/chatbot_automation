@@ -1,0 +1,17 @@
+{
+	"botium": {
+		"Capabilities": {
+			"PROJECTNAME": "WhatsApp Chatbot Automation",
+			"CONTAINERMODE": "whatsapp",
+			"WHATSAPP_WEBHOOKURL": "http://localhost:8502/webhook",
+			"WHATSAPP_PHONE_NUMBER": "+1234567890"
+		},
+		"Sources": {
+			"CONVO_DIR": "convo",
+			"UTTERANCES_DIR": "utterances"
+		},
+		"Envs": {
+			"WHATSAPP_API_KEY": "your-api-key-here"
+		}
+	}
+}

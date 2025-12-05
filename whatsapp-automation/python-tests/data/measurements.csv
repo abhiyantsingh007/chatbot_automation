@@ -1,0 +1,6 @@
+id,width,height,unit,type,expected_validation
+1,120,80,cm,glass,True
+2,200,150,cm,glass,False
+3,60,60,cm,panel,True
+4,250,100,cm,panel,False
+5,100,200,cm,stabilizer,True

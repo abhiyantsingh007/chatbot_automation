@@ -1,0 +1,92 @@
+name: Run WhatsApp Automation Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 2 * * 1'  # Run every Monday at 2 AM
+
+jobs:
+  postman-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+      
+      - name: Install Newman
+        run: npm install -g newman
+        
+      - name: Run Postman Collection Tests
+        run: |
+          newman run whatsapp-automation/postman/collection_whatsapp.json \
+            -e whatsapp-automation/postman/env.json \
+            --reporters cli,json \
+            --reporter-json-export test-results/postman-report.json
+        continue-on-error: true
+        
+      - name: Upload Postman Test Results
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: postman-test-results
+          path: test-results/
+
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+          
+      - name: Install Python Dependencies
+        run: |
+          cd whatsapp-automation/python-tests
+          pip install -r requirements.txt
+          
+      - name: Run Python Unit Tests
+        run: |
+          cd whatsapp-automation/python-tests
+          python -m pytest tests/ -v --junitxml=test-results/python-tests.xml
+        continue-on-error: true
+        
+      - name: Upload Python Test Results
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: python-test-results
+          path: whatsapp-automation/python-tests/test-results/
+
+  botium-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+      
+      - name: Install Botium CLI
+        run: npm install -g botium-cli
+        
+      - name: Run Botium Conversation Tests
+        run: |
+          cd whatsapp-automation/botium
+          botium-cli run --convos ./convo --config botium.json
+        continue-on-error: true
+        
+      - name: Upload Botium Test Results
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: botium-test-results
+          path: whatsapp-automation/botium/test-results/

@@ -1,0 +1,6 @@
+case_id,step,input_message,expected_response,validation_type
+1,welcome,Hi,"Welcome to our service! What's your name?",text_match
+2,name_capture,John Doe,"Thanks John! What's your email address?",variable_capture
+3,email_validation,john@example,"Please provide a valid email address",error_handling
+4,measurement_prompt,Yes,"Please provide width and height in cm",text_match
+5,measurement_input,"120 80","Thanks for providing measurements. Validating...",validation_check
